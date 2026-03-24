@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jawab Jujur Ya? ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-soft: #ffcad4; --cream: #f8edeb; --accent: #d64d7b;
+            --btn-yes: #2ecc71; --btn-no: #e74c3c;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--pink-soft) 100%);
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            overflow: hidden; position: relative;
+        }
+
+        /* BG JATUH TEBAL */
+        #bg-fall-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+        .fall-p { position: absolute; top: -10%; animation: fall linear forwards; font-size: 2rem; opacity: 0.8; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        /* CARD UTAMA */
+        .container {
+            background: white; padding: 30px; border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            width: 90%; max-width: 450px; text-align: center;
+            z-index: 10; display: flex; flex-direction: column; align-items: center;
+        }
+
+        .gif-area { height: 160px; display: flex; align-items: center; margin-bottom: 10px; }
+        .gif-area img { width: 140px; border-radius: 15px; }
+
+        h1 { font-family: 'Pacifico', cursive; color: var(--accent); font-size: 1.8rem; margin: 15px 0; }
+
+        /* Tombol Area (Flexbox Horizontal) */
+        .btn-area {
+            display: flex; align-items: flex-end; justify-content: center;
+            gap: 20px; min-height: 150px; width: 100%; margin-bottom: 10px;
+        }
+
+        .btn {
+            padding: 12px 25px; border-radius: 50px; border: none;
+            cursor: pointer; font-size: 1.1rem; font-weight: bold; color: white;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            white-space: nowrap;
+        }
+
+        #btn-yes { 
+            background-color: var(--btn-yes); 
+            box-shadow: 0 4px 10px rgba(46, 204, 113, 0.3);
+            transform-origin: bottom; /* MEMBESAR KE ATAS SAJA */
+        }
+
+        #btn-no { background-color: var(--btn-no); box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3); }
+
+        #warning-msg {
+            color: var(--accent); font-weight: bold; font-size: 0.9rem;
+            margin-top: 10px; min-height: 25px; opacity: 0;
+        }
+        .show-warning { opacity: 1 !important; }
+
+        #mute-btn {
+            position: fixed; bottom: 20px; right: 20px;
+            background: white; border: 2px solid var(--pink-soft);
+            padding: 10px; border-radius: 50%; cursor: pointer; z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bg-fall-container"></div>
+
+    <div class="container" id="main-container">
+        <div class="gif-area">
+            <img id="main-gif" src="Wait Waiting GIF.gif" alt="Wait">
+        </div>
+        
+        <h1>Kamu kangen aku gaks? ❤️</h1>
+
+        <div class="btn-area" id="btn-container">
+            <button class="btn" id="btn-yes" onclick="handleYes()">Iya Kangen!</button>
+            <button class="btn" id="btn-no" onclick="handleNo()" onmouseover="runAway()">Gak</button>
+        </div>
+
+        <p id="warning-msg">Eits, yang benerrr 😜</p>
+    </div>
+
+    <button id="mute-btn" onclick="toggleMute()">🔊</button>
+    <audio id="bg-music" loop><source src="snaplytics.io_instagram_audio.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        let noCount = 0;
+        const btnNo = document.getElementById('btn-no');
+        const btnYes = document.getElementById('btn-yes');
+        const gif = document.getElementById('main-gif');
+        const warning = document.getElementById('warning-msg');
+        const music = document.getElementById('bg-music');
+        const muteBtn = document.getElementById('mute-btn');
+
+        document.body.addEventListener('click', () => { if(music.paused) music.play(); }, { once: true });
+
+        function handleNo() {
+            noCount++;
+            warning.classList.remove('show-warning');
+            const texts = ["Gak", "Yakin??", "Boong banget", "Masa sih??"];
+            
+            if (noCount < 4) {
+                btnNo.innerText = texts[noCount] || "Gak";
+                gif.src = "Sad Bad Day Sticker by KeaBabies.gif";
+                // Skala dibatasi agar tidak merusak layout (max 1.7x)
+                btnYes.style.transform = `scale(${1 + (noCount * 0.25)})`;
+            }
+        }
+
+        function runAway() {
+            if (noCount >= 3) {
+                const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - 40) + 20;
+                const y = Math.random() * (window.innerHeight - btnNo.offsetHeight - 40) + 20;
+                btnNo.style.position = 'fixed';
+                btnNo.style.left = x + 'px';
+                btnNo.style.top = y + 'px';
+                btnNo.style.zIndex = "100";
+            }
+        }
+
+        function handleYes() {
+            if (noCount < 3) {
+                warning.classList.add('show-warning');
+                return;
+            }
+            gif.src = "Happy Teddy Bear Sticker.gif";
+            document.querySelector('h1').innerText = "I Miss You Too! ❤️";
+            document.getElementById('btn-container').innerHTML = `
+                <div style="text-align:center;">
+                    <p style="margin-bottom:10px; font-weight:bold;">Yeeay! Tapi tunggu... 🤫</p>
+                    <p style="font-size:0.85rem; margin-bottom:15px;">Ada tombol rahasia buat kamu.</p>
+                    <button class="btn" style="background:var(--accent);" onclick="location.href='index.html'">💖</button>
+                </div>
+            `;
+            warning.style.display = 'none';
+        }
+
+        function toggleMute() {
+            if (music.muted) { music.muted = false; muteBtn.innerText = "🔊"; } 
+            else { music.muted = true; muteBtn.innerText = "🔇"; }
+        }
+
+        const bgContainer = document.getElementById('bg-fall-container');
+        const symbols = ['🌸', '💖', '🌹', '✨'];
+        setInterval(() => {
+            const p = document.createElement('div'); p.className = 'fall-p';
+            p.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.fontSize = (Math.random() * 15 + 20) + 'px';
+            p.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            bgContainer.appendChild(p); setTimeout(() => p.remove(), 5000);
+        }, 300);
+    </script>
+</body>
+</html>

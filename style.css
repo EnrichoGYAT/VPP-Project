@@ -1,0 +1,232 @@
+/* =========================================
+   STYLE FULL REVISED & BOOSTED - ROKIE CORE 
+   ========================================= */
+
+:root {
+    --pink-soft: #ffcad4;
+    --pink-deep: #f7aef8;
+    --cream: #f8edeb;
+    --text-color: #6d597a;
+    --accent: #d64d7b;
+    --white: #ffffff;
+    --white-trans: rgba(255, 255, 255, 0.9);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: var(--cream);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+    text-align: center;
+    position: relative;
+    cursor: default;
+    min-height: 100vh;
+}
+
+/* --- KONTAINER BG JATUH (TEBAL) --- */
+#bg-fall-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2; /* Paling belakang */
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.fall-p {
+    position: absolute;
+    top: -10%;
+    pointer-events: none;
+    animation: fall linear forwards;
+    opacity: 0;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.9; } /* Dipertebal */
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* --- EFECT KURSOR MAGIC TRAIL (TEBAL) --- */
+.cursor-trail {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    animation: sparkle 0.6s linear forwards;
+    opacity: 0;
+    font-weight: bold;
+}
+
+@keyframes sparkle {
+    0% { transform: translate(-50%, -50%) scale(1.8); opacity: 1; color: gold; } /* Diperbesar */
+    100% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; color: white; }
+}
+
+/* --- EFECT SCREEN TAP (TEBAL) --- */
+.tap-p {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    animation: explode 0.8s ease-out forwards; /* Lebih lama sedikit */
+    opacity: 0;
+    font-weight: bold;
+}
+
+@keyframes explode {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) rotate(var(--dr)) scale(0.3); opacity: 0; }
+}
+
+/* --- HEADER SECTION --- */
+.header {
+    padding: 50px 20px 20px;
+    background: linear-gradient(to bottom, var(--pink-soft), var(--cream));
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.8rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.days-counter {
+    font-size: 1.2rem;
+    font-weight: bold;
+    background: var(--white);
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* --- GALLERY SECTION (KUNCI POSISI) --- */
+.gallery-container {
+    max-width: 1200px; /* Diperlebar agar jarak pas */
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.gallery {
+    display: grid;
+    /* Membuat 3 kolom tetap */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 25px;
+    align-items: start;
+    position: relative; /* Dibutuhkan untuk position: absolute anak */
+}
+
+.photo-card {
+    background: var(--white);
+    padding: 12px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.photo-card:hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
+.photo-card img, .photo-card video {
+    width: 100%;
+    height: 250px; /* Sedikit lebih tinggi biar puas */
+    object-fit: cover; 
+    border-radius: 10px;
+    display: block;
+}
+
+.caption { margin-top: 10px; font-size: 0.9rem; font-style: italic;}
+
+/* --- KUNCI POSISI INDIVIDU (ANTI-SORT) --- */
+
+/* Cute di paling atas bagian kiri (Ubin 1,1) */
+.cute-card {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+}
+
+/* Photostrip vibesnya itu paling bawah kiri (Ubin 3,1) */
+.photostrip-card {
+    grid-column: 1 / 2;
+    grid-row: 3 / 4;
+}
+
+/* Video kenangan 1 ada di paling bawah bagian tengah (Ubin 3,2) */
+.video1-card {
+    grid-column: 2 / 3;
+    grid-row: 3 / 4;
+}
+
+/* --- MUSIC PLAYER --- */
+#music-player {
+    position: fixed; bottom: 25px; right: 25px;
+    background: var(--white-trans); padding: 15px;
+    border-radius: 30px; border: 1px solid var(--pink-soft);
+    z-index: 1000; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    backdrop-filter: blur(10px);
+}
+.controls { display: flex; gap: 8px;}
+.btn-control { background: var(--pink-soft); border: none; padding: 10px; border-radius: 50%; cursor: pointer; }
+#track-info { font-size: 0.8rem; font-weight: bold; }
+
+/* --- MODAL LIGHTBOX (z-index PALING ATAS) --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10000; /* Paling atas agar bisa diklik */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    overflow-y: auto;
+}
+
+.modal-content {
+    background-color: var(--white);
+    margin: 8vh auto;
+    padding: 20px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    animation: popIn 0.4s ease-out;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+.close-modal {
+    position: absolute; top: 10px; right: 15px;
+    font-size: 28px; cursor: pointer; color: var(--accent);
+    z-index: 10;
+}
+
+.modal-media {
+    width: 100%; height: auto; max-height: 60vh;
+    border-radius: 10px; object-fit: contain; margin-bottom: 15px;
+}
+
+#surprise-text {
+    font-size: 1.1rem; color: var(--text-color); font-weight: 500;
+}
+
+/* Responsif */
+@media (max-width: 992px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { h1 { font-size: 2rem; } .gallery { grid-template-columns: 1fr; } .cute-card, .photostrip-card, .video1-card { grid-column: auto; grid-row: auto; } /* HP dibikin normal */}
